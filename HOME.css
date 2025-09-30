@@ -1,0 +1,155 @@
+/* // ตั้งค่าพื้นฐานให้ทุก element ไม่มี margin/padding และใช้ขอบแบบ box-sizing */
+* {
+  margin: 0; /* // เอาระยะห่างรอบนอกออก */
+  padding: 0; /* // เอาระยะห่างในออก */
+  box-sizing: border-box; /* // ทำให้ขนาดกล่องคำนวณรวม border/padding */
+}
+
+/* // ตั้งค่าทั่วไปให้ body */
+body {
+  font-family: 'Roboto', sans-serif; /* // ใช้ฟอนต์ Roboto */
+  color: white; /* // ตัวหนังสือสีขาว */
+  overflow-x: hidden; /* // ปิด scroll ด้านข้าง */
+}
+
+/* ---------------- Header ---------------- */
+header {
+  position: absolute; /* // วาง header ทับบนสุดของภาพ */
+  top: 0; /* // ชิดบน */
+  left: 0; /* // ชิดซ้าย */
+  width: 100%; /* // กว้างเต็มหน้าจอ */
+  padding: 25px 60px; /* // เว้นระยะด้านบนล่าง 25px ซ้ายขวา 60px */
+  display: flex; /* // ใช้ Flexbox เพื่อจัดตำแหน่งลูก */
+  justify-content: space-between; /* // แยกโลโก้ซ้าย เมนูขวา */
+  align-items: center; /* // จัดให้กลางแนวตั้ง */
+  z-index: 10; /* // ให้อยู่บน overlay */
+}
+
+.logo {
+  display: flex; /* // จัดแนวภายใน */
+  align-items: center; /* // จัดแนวตั้งให้อยู่กลาง */
+}
+
+.logo img {
+  height: 80px; /* // ความสูงของโลโก้ */
+  width: auto;  /* // ให้คงสัดส่วนภาพ */
+  object-fit: contain; /* // ป้องกันภาพยืด */
+  cursor: pointer; /* // ทำให้เมาส์เป็นรูปมือเมื่อชี้ */
+}
+
+
+/* // เมนูนำทาง */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li {
+  display: inline;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+a:hover, a:active {
+  color: yellow;
+}
+
+/* ---------------- Hero Section ---------------- */
+.hero {
+  position: relative; /* // เพื่อให้ลูกข้างในวางแบบ absolute ได้ */
+  height: 100vh; /* // สูงเต็มจอ */
+  background: url('kku.png') center/cover no-repeat;
+  /* // ใส่ภาพพื้นหลังแบบเต็มจอ */
+}
+
+/* // ชั้นทับพื้นหลังเพื่อทำให้มืดลง */
+.overlay {
+  position: absolute; /* // ครอบเต็มส่วน hero */
+  inset: 0; /* // top 0, right 0, bottom 0, left 0 */
+  background: rgba(0, 0, 0, 0.5); /* // สีดำโปร่งแสง 50% */
+}
+
+/* // กล่องเนื้อหาตรงกลาง */
+.hero-content {
+  position: relative; /* // วางอยู่เหนือ overlay */
+  z-index: 2; /* // ให้อยู่บน overlay */
+  height: 100%; /* // สูงเต็มหน้าจอ */
+  display: flex; /* // ใช้ Flexbox จัดเรียง */
+  justify-content: space-between; /* // Info ซ้าย Work ขวา */
+  align-items: center; /* // จัดแนวตั้งตรงกลาง */
+  padding: 0 60px; /* // เว้นขอบซ้ายขวา */
+}
+
+/* // ลิงก์ด้านซ้ายขวา */
+.side-link {
+  color: #f8f8f8; /* // สีฟ้า */
+  font-size: 14px; /* // ขนาดตัวอักษร */
+  text-decoration: none; /* // ไม่มีเส้นใต้ */
+  transition: 0.3s; /* // เพิ่มเอฟเฟกต์เวลา hover */
+}
+
+.side-link:hover {
+  color: #eeff00; /* // สีฟ้าอ่อนลงเมื่อชี้เมาส์ */
+}
+
+
+/* ---------------- Responsive (จอเล็ก) ---------------- */
+@media (max-width: 768px) { /* // ถ้าหน้าจอกว้างไม่เกิน 768px (มือถือ/แท็บเล็ต) */
+  header {
+    flex-direction: column; /* // เมนูเรียงแนวตั้ง */
+    align-items: flex-start; /* // ชิดซ้าย */
+    gap: 10px; /* // เพิ่มช่องว่างระหว่างโลโก้กับเมนู */
+  }
+
+  nav ul {
+    gap: 20px; /* // เมนูห่างน้อยลง */
+  }
+
+  .hero-content {
+    flex-direction: column; /* // เรียง Info, ชื่อ, Work เป็นแนวตั้ง */
+    justify-content: center;
+    align-items: center;
+  }
+
+  .side-link {
+    display: none; /* // ซ่อนปุ่ม Info > และ Work > */
+  }
+
+  .center-text h1 {
+    font-size: 60px; /* // ลดขนาดชื่อ */
+  }
+}
+/* ปุ่ม Info / Work */
+.side-buttons {
+  position: fixed; /* เปลี่ยนจาก absolute เป็น fixed เพื่อให้เลื่อนตาม */
+  top: 50%; /* ให้อยู่กลางหน้าจอแนวตั้ง */
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between; /* ซ้าย-ขวา */
+  padding: 0 40px; /* ระยะห่างจากขอบจอ */
+  z-index: 1000; /* ให้อยู่บนสุด */
+}
+
+.side-buttons a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 15px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+  transition: 0.2s;
+}
+
+.side-buttons a:hover {
+  color: #ffcc00;
+  transform: scale(1.1);
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html> <!-- // บอกเบราว์เซอร์ว่านี่คือเอกสาร HTML5 -->
+<html lang="en"> <!-- // ตั้งค่าภาษาหลักของเว็บเป็นอังกฤษ -->
+<head>
+  <meta charset="UTF-8" /> <!-- // รองรับตัวอักษรพิเศษ (ภาษาไทย, อังกฤษ, สัญลักษณ์) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- // ทำให้หน้าเว็บแสดงผลพอดีจอบนอุปกรณ์ทุกขนาด -->
+  <title> Portfolio</title> <!-- // ชื่อที่จะแสดงบนแท็บของเบราว์เซอร์ -->
+
+  <link rel="stylesheet" href="HOME.css" /> <!-- // เรียกไฟล์ CSS ชื่อ style.css มาใช้งาน -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <!-- // โหลดฟอนต์ Roboto จาก Google Fonts -->
+</head>
+
+<body> <!-- // ส่วนที่แสดงผลบนหน้าเว็บจริง -->
+
+  <!-- 🔹 ส่วนหัวของเว็บไซต์ (Header) -->
+  <header> <!-- // ใช้เก็บโลโก้และเมนู -->
+  <div class="logo">
+  <a href="Home.html"> <!-- // เมื่อคลิกที่โลโก้ จะกลับไปหน้า Home.html -->
+    <img src="https://upload.wikimedia.org/wikipedia/th/9/9e/%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99.svg" alt="Logo"> <!-- // ใส่ชื่อไฟล์รูปของคุณ -->
+</div>
+  </a>
+</div>
+    <nav> <!-- // เมนูนำทาง (Navigation Bar) -->
+      <ul> <!-- // รายการเมนู -->
+        <li><a href="ABOUT.html">ABOUT ME</a></li> <!-- // ลิงก์ไปส่วน About -->
+        <li><a href="Portfolio.html">PORTFOLIO</a></li> <!-- // ลิงก์ไปส่วน Portfolio -->
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🔹 ส่วนภาพใหญ่ (Hero Section) -->
+  <section class="hero"> <!-- // ส่วนนี้คือภาพพื้นหลังเต็มจอ -->
+    <div class="overlay"></div> <!-- // ชั้นโปร่งดำทับภาพ เพื่อให้ตัวอักษรชัดขึ้น -->
+  </section>
+<div class="side-buttons">
+  <a href="Home.html" class="left-btn">&gt; Info</a>
+  <a href="ABOUT.html" class="right-btn">Work &lt;</a>
+</div>
+
+</body>
+</html>

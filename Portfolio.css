@@ -1,0 +1,139 @@
+/* ตั้งค่าพื้นหลัง */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #800000; /* พื้นหลังแดงเข้ม */
+  color: white;
+}
+.logo {
+  display: flex; /* // จัดแนวภายใน */
+  align-items: center; /* // จัดแนวตั้งให้อยู่กลาง */
+}
+
+.logo img {
+  height: 80px; /* // ความสูงของโลโก้ */
+  width: auto;  /* // ให้คงสัดส่วนภาพ */
+  object-fit: contain; /* // ป้องกันภาพยืด */
+  cursor: pointer; /* // ทำให้เมาส์เป็นรูปมือเมื่อชี้ */
+}
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #600000;
+}
+
+header h1 {
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li {
+  display: inline;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+a:hover, a:active {
+  color: yellow;
+}
+
+/* Grid 2 คอลัมน์ */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 การ์ดต่อแถว */
+  gap: 30px;
+  padding: 30px;
+}
+
+/* การ์ดผลงาน */
+.card {
+  background: #a00000;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card img {
+   position: relative;
+  width: 100%;
+  height: 70vh; /* เต็มจอ */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card h3 {
+  margin: 15px 0 10px;
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* ปุ่ม "ดูเพิ่มเติม" */
+.btn {
+  display: inline-block;
+  padding: 8px 15px;
+  background: yellow;
+  color: black;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: white;
+  color: #600000;
+}
+
+/* Hover การ์ด */
+.card:hover {
+  background: #cc0000;
+  transform: translateY(-5px);
+}
+/* ปุ่ม Info / Work */
+.side-buttons {
+  position: fixed; /* เปลี่ยนจาก absolute เป็น fixed เพื่อให้เลื่อนตาม */
+  top: 50%; /* ให้อยู่กลางหน้าจอแนวตั้ง */
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between; /* ซ้าย-ขวา */
+  padding: 0 40px; /* ระยะห่างจากขอบจอ */
+  z-index: 1000; /* ให้อยู่บนสุด */
+}
+
+.side-buttons a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 15px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+  transition: 0.2s;
+}
+
+.side-buttons a:hover {
+  color: #ffcc00;
+  transform: scale(1.1);
+}
